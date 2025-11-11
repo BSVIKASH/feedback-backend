@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Tester</title>
+</head>
+<body style="font-family:sans-serif; margin:50px;">
+  <h2>Send Feedback to Flask + MongoDB</h2>
+
+  <label>Name:</label>
+  <input type="text" id="name" placeholder="Enter your name"><br><br>
+
+  <label>Feedback:</label>
+  <input type="text" id="feedback" placeholder="Enter your feedback"><br><br>
+
+  <button onclick="sendFeedback()">Submit</button>
+
+  <p id="response" style="color:green; margin-top:20px;"></p>
+
+  <script>
+    async function sendFeedback() {
+      const name = document.getElementById("name").value;
+      const feedback = document.getElementById("feedback").value;
+
+      const res = await fetch("http://127.0.0.1:5000/add-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, feedback })
+      });
+
+      const data = await res.json();
+      document.getElementById("response").textContent = data.message;
+    }
+  </script>
+</body>
+</html>
